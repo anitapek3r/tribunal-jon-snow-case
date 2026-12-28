@@ -94,6 +94,9 @@ def test_limits_are_not_stricter_than_the_specification() -> None:
         'He asked "Will you stop?" and she refused, so it was justified.',
         "Her promise “I will free them all.” was a threat, so it was justified.",
         "He feared fire, war, etc. and so it was justified.",
+        "J. Snow was right.",
+        "It was right, as D. B. Weiss and D.B. Weiss would say.",
+        "King Robert I. was dead, so it was justified.",
     ],
 )
 def test_1_sentence_may_hold_a_mark_that_does_not_end_it(position: str) -> None:
@@ -111,6 +114,7 @@ def test_1_sentence_may_hold_a_mark_that_does_not_end_it(position: str) -> None:
         "She said “I will free them all.” He had to act.",
         "It was right.\n\nHe had to.",
         "He feared fire, war, etc. He had to act.",
+        "It was I. He knew.",
     ],
 )
 def test_s5_a_position_of_2_sentences_is_rejected(position: str) -> None:

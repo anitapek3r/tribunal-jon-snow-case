@@ -36,8 +36,12 @@ def _ends_sentence(text: str, mark: re.Match[str]) -> bool:
     goes_on = following is not None and following[0].islower()
     if mark[1] != ".":
         return not goes_on
-    before = re.split(r"[^\w.]", text[max(0, mark.start() - 8) : mark.start()])[-1].lower()
+    word = re.split(r"[^\w.]", text[max(0, mark.start() - 8) : mark.start()])[-1]
+    before = word.lower()
     if before in ABBREVIATIONS:
+        return False
+    # An initial, as in "J. Snow". "I" is also a word, so it counts only if the text goes on.
+    if re.fullmatch(r"(?:[A-Z]\.)*[A-Z]", word) and (word != "I" or goes_on):
         return False
     return not (goes_on and (mark[2] != "" or before == "etc"))
 
