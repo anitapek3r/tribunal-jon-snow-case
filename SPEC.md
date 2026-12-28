@@ -156,8 +156,8 @@ The technology and structure are decided in `ARCHITECTURE.md`.
 | S19 | No agent's input names a model | Auto |
 | S20 | The first real run was reviewed as described in section 9 before any other real run | Human |
 | S21 | After a real run, exactly its 2 files are committed to GitHub, whether or not the run is complete. An offline run is never uploaded | Auto |
-
 | S22 | Without the correct access code, no real run starts and no model is called | Auto |
+
 ## 9. Validation approach
 
 1. Write tests from section 8 before the code they check. Expected values come from this file, never from the program's output.
