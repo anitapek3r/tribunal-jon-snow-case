@@ -13,3 +13,17 @@ __pycache__/
 .vscode/
 .DS_Store
 Thumbs.db
+
+# Node dependencies and build output
+node_modules/
+dist/
+build/
+
+# Logs
+*.log
+
+# Personal Claude Code settings
+.claude/settings.local.json
+
+# Word copy of the case pack; the PDF is the tracked source
+*.docx
