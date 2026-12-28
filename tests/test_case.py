@@ -16,7 +16,7 @@ def words(text: str) -> list[str]:
 
 def test_s2_charge_sheet_matches_the_case_pack_word_for_word() -> None:
     pack = (ROOT / "tests/reference/charge-sheet-from-pdf.txt").read_text(encoding="utf-8")
-    pack = re.sub(r"(?m)^(TRIBUNAL / CASE ASSET PACK|ASE26 · \d+|ASSET 01 .*)$", "", pack)
+    pack = re.sub(r"(?m)^\f?(TRIBUNAL / CASE ASSET PACK|ASE26 · \d+|ASSET 01 .*)$", "", pack)
     pack = re.sub(r"(?m)^\f?\d+\. ", "", pack)
     sheet = (ROOT / "case/charge-sheet.md").read_text(encoding="utf-8")
     sheet = re.sub(r"\*\*F\d\.\*\*", "", sheet).replace("## Case record", "")

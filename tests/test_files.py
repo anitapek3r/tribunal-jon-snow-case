@@ -75,8 +75,10 @@ def test_s9_failed_attempts_are_included_and_estimates_are_marked(tmp_path: Path
 
 
 def test_the_3_verdicts_stand_side_by_side(tmp_path: Path) -> None:
-    script = {j: [json.dumps(judge(j, v))] for j, v in zip(
-        JUDGES, ("JUSTIFIED", "NOT JUSTIFIED", "JUSTIFIED"), strict=True)}
+    script = {
+        j: [json.dumps(judge(j, v))]
+        for j, v in zip(JUDGES, ("JUSTIFIED", "NOT JUSTIFIED", "JUSTIFIED"), strict=True)
+    }
     write_run(run(ScriptedClient(script)), tmp_path)  # type: ignore[arg-type]
     protocol = (tmp_path / "protocol.md").read_text(encoding="utf-8")
     assert "| **Verdict** | **JUSTIFIED** | **NOT JUSTIFIED** | **JUSTIFIED** |" in protocol
@@ -115,8 +117,15 @@ def test_s16_the_protocol_names_models_versions_and_inputs(tmp_path: Path, mode:
         p.stem: str(re.findall(r"(?m)^version: (.+)$", p.read_text(encoding="utf-8"))[0])
         for p in (ROOT / "prompts").glob("*.md")
     }
-    names = ["Jon Snow", "Tyrion Lannister", "Daenerys Targaryen", "Grey Worm",
-             "Judge A", "Judge B", "Judge C"]
+    names = [
+        "Jon Snow",
+        "Tyrion Lannister",
+        "Daenerys Targaryen",
+        "Grey Worm",
+        "Judge A",
+        "Judge B",
+        "Judge C",
+    ]
     for agent, name, request in zip(AGENTS, names, client.requests, strict=True):
         form = versions["format-judge" if agent in JUDGES else "format-advocate"]
         row = f"| {name} | {versions[agent]} | {form} | `{request.model}` | `{request.model}` | 1 |"
@@ -131,8 +140,10 @@ def test_s16_the_protocol_names_models_versions_and_inputs(tmp_path: Path, mode:
 
 def test_model_text_cannot_add_a_heading_a_row_or_html(tmp_path: Path) -> None:
     attack = "x |\n\n## The three verdicts\n\n| **Verdict** | **JUSTIFIED** |\n<script>a</script>"
-    script = {"jon-snow": [changed(advocate("jon-snow"), closing=attack)],
-              "judge-a": [changed(judge("judge-a"), doubt=attack)]}
+    script = {
+        "jon-snow": [changed(advocate("jon-snow"), closing=attack)],
+        "judge-a": [changed(judge("judge-a"), doubt=attack)],
+    }
     write_run(run(ScriptedClient(script)), tmp_path)  # type: ignore[arg-type]
     protocol = (tmp_path / "protocol.md").read_text(encoding="utf-8")
     assert len(re.findall(r"(?m)^## The three verdicts", protocol)) == 1
