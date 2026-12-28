@@ -14,7 +14,7 @@ Read `SPEC.md` before any task; it decides what to build. `INTENT.md` says why, 
 6. **The panel, protocol, charge sheet and case are fixed by the course.** Do not reword the facts or the profiles.
 7. **No real model call without an engineer's approval for that run.** The whole project may spend 5 US dollars.
 8. **Never read, print or commit `.env` or an API key.** A committed key is exposed for good.
-9. **Never push, create a remote or publish without an engineer's explicit approval.** One engineer's approval is enough here and for paid runs.
+9. **Never push, create a remote or publish without an engineer's explicit approval.** One engineer's approval is enough here and for paid runs. The only exception: approving a real run also approves the automatic upload of its 2 files.
 
 ## The panel
 
@@ -30,7 +30,7 @@ Judges apply principles drawn from these thinkers. They do not pretend to be the
 
 - Specification: version 4, merged from both partners' drafts, approved 2026-12-28.
 - Output examples in `docs/design/`: approved 2026-12-28.
-- `ARCHITECTURE.md`: draft 2, awaiting approval. Its technology choices are not final until then.
+- `ARCHITECTURE.md`: draft 3, awaiting approval. Its technology choices are not final until then.
 - Next: the charge sheet and the 7 prompts, then `README.md`. No code or tests yet.
 - Commands: none yet. Add the exact test, lint and run commands here once they exist.
 - Not decided: the 7 models and the cost limit of a run. Do not assume them.

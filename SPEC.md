@@ -154,6 +154,7 @@ The technology and structure are decided in `ARCHITECTURE.md`.
 | S18 | A person new to the project reads a protocol and can say where the judges differ and why | Human |
 | S19 | No agent's input names a model | Auto |
 | S20 | The first real run was reviewed as described in section 9 before any other real run | Human |
+| S21 | After a real run, exactly its 2 files are committed and pushed, whether or not the run is complete. An offline run is never uploaded | Auto |
 
 ## 9. Validation approach
 
@@ -203,6 +204,7 @@ The reviewing agent never edits an answer, changes a verdict or says which verdi
 | 2026-12-28 | Must every judge's reason cite an agreed fact? | Yes, at least 1 of F1 to F8. Decided by both partners |
 | 2026-12-28 | Who approves paid runs and publishing? | Either engineer; one approval is enough |
 | 2026-12-28 | Where does the website run? | Only on the engineers' own computers; paid runs from one computer |
+| 2026-12-28 | How do real runs reach GitHub? | Automatically after each real run |
 
 ## 12. Open questions
 

@@ -1,6 +1,6 @@
 # Architecture
 
-Status: draft 2, 2026-12-28. Awaiting approval.
+Status: draft 3, 2026-12-28. Awaiting approval.
 
 It says how the system is built. What it must do is in [`SPEC.md`](SPEC.md); codes such as S4 refer to the criteria there. If the two disagree, `SPEC.md` wins.
 
@@ -49,6 +49,7 @@ These are the only planned dependencies. Any other needs an engineer's approval.
 | Spending guard | Allows or refuses each call | Be skipped by any real call | S12 |
 | Model client | Sends one request and returns the reply, model, tokens and cost. Has a real and an offline version | Retry on its own | S9, S14 |
 | Run writer | Writes `protocol.md` and `budget.json` | Combine or count verdicts | S8, S9, S10, S16 |
+| Run uploader | Commits and pushes the 2 files of a finished real run | Touch any other file, force a push, or change a run's status | S21 |
 | Web pages | Start a run, show progress, show saved files | Call a model | S10, S14, S15 |
 
 ### Folders
@@ -72,6 +73,7 @@ Offline runs go to a separate folder that Git ignores, so they cannot be mistake
 3. The engine calls the 4 advocates one after another.
 4. When all 4 arguments are valid, it calls the 3 judges one after another.
 5. The run writer saves the final files, and the page shows them.
+6. After a real run, complete or not, the run uploader sends its 2 files to GitHub.
 
 Calls run one at a time. `SPEC.md` allows them to run in parallel, but a single line of calls keeps the spending check simple and the log easy to read. The price is a slower run, probably a few minutes. Only one real run can be active at a time.
 
@@ -81,6 +83,16 @@ Calls run one at a time. `SPEC.md` allows them to run in parallel, but a single 
 2. The client sends the request.
 3. The actual tokens and cost replace the highest possible cost.
 4. The validator checks the response. If it fails, the next attempt states the broken rule. An agent has at most 3 attempts.
+
+### Automatic upload
+
+- Real runs are made on one branch, `experiments`, and uploaded there. `main` stays protected, and the results reach it through a reviewed pull request.
+- A real run starts only on that branch, with no uncommitted changes and with everything from GitHub already pulled. All runs are then present, so the spending sum is complete, and each run can be traced to the exact code and prompts it used.
+- The uploader checks the 2 files for secrets, then makes 1 commit that names the run, its mode and its status.
+- Incomplete runs are uploaded too, so that no result can be left out quietly.
+- If the upload fails, the run stays saved on the computer and the page says so. The next real run waits until the upload succeeds.
+- Offline runs are never uploaded.
+- The other engineer sees new runs on her own site after `git pull` on that branch.
 
 ## 5. How judges stay isolated
 
@@ -108,7 +120,7 @@ Calls run one at a time. `SPEC.md` allows them to run in parallel, but a single 
 - **Money already spent:** the sum of all `budget.json` files of real runs.
 - **Unknown cost:** a call with no reported cost, such as a timeout, stays counted at its highest possible cost.
 - **Price changes:** each request states the highest price we accept, so a more expensive provider is refused.
-- **Two computers:** each one sees only the runs in its own copy. Real runs are therefore made from one computer, after `git pull`. The 5 dollar limit on the OpenRouter key protects both.
+- **Two computers:** each one sees only the runs in its own copy. Real runs are therefore made from one computer, after `git pull`, and uploaded automatically. The 5 dollar limit on the OpenRouter key protects both.
 
 ## 7. Security
 
