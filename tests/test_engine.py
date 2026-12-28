@@ -28,7 +28,14 @@ def test_s1_a_complete_run_has_4_arguments_and_3_rulings(mode: str) -> None:
 
 
 @pytest.mark.parametrize(
-    "bad", ["", "prose", timeout(), reply(good("jon-snow"), model="vendor/other")]
+    "bad",
+    [
+        "",
+        "prose",
+        timeout(),
+        ValueError("unreadable body"),
+        reply(good("jon-snow"), model="vendor/other"),
+    ],
 )
 def test_s7_a_failed_attempt_is_retried_on_the_same_model(bad: object) -> None:
     client = ScriptedClient({"jon-snow": [bad, bad]})  # type: ignore[list-item]
@@ -57,6 +64,14 @@ def test_s7_a_judge_that_fails_3_times_does_not_stop_the_other_judges() -> None:
     assert client.called().count("judge-a") == 3
     assert list(record.rulings) == ["judge-b", "judge-c"]
     assert "Judge A" in str(record.reason)
+
+
+def test_an_unexpected_error_is_recorded_without_its_text_and_costs_the_highest() -> None:
+    record = run(ScriptedClient({"jon-snow": [ValueError("Authorization: Bearer secret")]}))
+    first = record.attempts[0]
+    assert not first.accepted and first.cost_is_estimate and first.cost > 0
+    assert "ValueError" in str(first.reason)
+    assert "secret" not in str(first.reason)
 
 
 def test_s11_the_modes_use_1_model_and_7_models() -> None:

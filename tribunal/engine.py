@@ -129,6 +129,10 @@ def _ask(
             problem = _problem(agent, model, reply)
         except CallFailed as failure:
             problem = str(failure)
+        except Exception as error:
+            # Any error is a failed attempt, so the run still leaves its files. Only the kind of
+            # error is recorded, because its text could hold a key.
+            problem = f"The call failed with an unexpected error ({type(error).__name__})."
         seconds = round(time.monotonic() - started, 1)
         actual = reply.cost if reply else None
         record.attempts.append(

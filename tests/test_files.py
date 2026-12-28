@@ -27,6 +27,7 @@ RUNS: dict[str, tuple[dict[str, Any], dict[str, str]]] = {
     "retry": ({"judge-c": ["prose"], "jon-snow": [timeout()]}, {}),
     "advocate failed": ({"grey-worm": ["bad"] * 3}, {}),
     "judge failed": ({"judge-b": ["bad"] * 3}, {}),
+    "unexpected error": ({"judge-a": [ValueError("unreadable body")] * 3}, {}),
     "no money": ({}, {"spent": "5"}),
 }
 
