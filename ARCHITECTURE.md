@@ -117,7 +117,7 @@ Calls run one at a time. `SPEC.md` allows them to run in parallel, but a single 
 | An advocate fails 3 times | Engine | `INCOMPLETE`, no judge is called |
 | A judge fails 3 times | Engine | `NOT GIVEN`, other judges continue, `INCOMPLETE` |
 | A limit could be passed | Spending guard | No call, `INCOMPLETE` |
-| The server stops in the middle | The unfinished run found in the database at the next start | Marked `INCOMPLETE`, never resumed |
+| The server stops in the middle | The unfinished run found in the database at the next start | Marked `INCOMPLETE`, never resumed. The run writer makes both files from the saved attempts, and those of a real run are uploaded like any other |
 
 ### Keeping under 5 US dollars
 
