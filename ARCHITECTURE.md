@@ -1,12 +1,12 @@
 # Architecture
 
-Status: draft 3, 2026-12-28. Awaiting approval.
+Status: draft 4, 2026-12-28. Awaiting approval.
 
 It says how the system is built. What it must do is in [`SPEC.md`](SPEC.md); codes such as S4 refer to the criteria there. If the two disagree, `SPEC.md` wins.
 
 ## 1. Overview
 
-One small Python web application. It holds an engine that performs a run, and a few pages that start a run and show its files. There is no database, no user accounts and no separate front end.
+One small Python web application, shared by everyone at one address. It holds an engine that performs a run, and a few pages that show saved runs and start new ones. Runs are kept in a database and copied to GitHub. There are no user accounts and no separate front end.
 
 ```mermaid
 flowchart LR
@@ -18,8 +18,11 @@ flowchart LR
     G --> C{Model client}
     C -->|real run| O[OpenRouter]
     C -->|offline run and tests| P[Prepared responses]
-    E --> R[Run folder: protocol.md and budget.json]
-    R --> W
+    G --> D[(Supabase database)]
+    E --> D
+    D --> W
+    E --> R[protocol.md and budget.json]
+    R --> H[GitHub, branch experiments]
 ```
 
 ## 2. Technology
@@ -30,9 +33,10 @@ flowchart LR
 | FastAPI with Uvicorn | Web server | Small, asynchronous, and easy to test without a browser | Django: brings a database and accounts we do not need |
 | Jinja2 templates, plain CSS | Pages | Escapes text by default (section 7). No front-end build | React: more code for 4 simple pages |
 | Pydantic | Shape of agent responses | The same definition produces the requested schema and checks the reply | Hand-written checks: easy to miss a field |
-| HTTPX | Calls to OpenRouter | Clear timeouts, and replaceable in tests | A provider's own library: hides details we must record |
+| HTTPX | Calls to OpenRouter, Supabase and GitHub | Clear timeouts, and replaceable in tests | A provider's own library: hides details we must record |
 | markdown-it-py | Showing `protocol.md` | Can refuse raw HTML | Keeping a second copy of the results for the screen |
-| Files in the repository | Storing runs | A run is 2 files, and the files are the evidence | Supabase: a service to run for a handful of runs |
+| Supabase | Storing runs and spending | The free Render server loses its files on restart. Recommended by the course, and reached with HTTPX, so no extra library | Render's own free database: expires after 30 days |
+| Render | Running the site | Runs a Python server and deploys from GitHub | Netlify: meant for static sites and JavaScript functions |
 | pytest, Ruff, mypy | Tests, lint, types | The course's automatic checks | |
 | GitHub Actions | Checks on every pull request | Needed to block a merge when a check fails | |
 
@@ -49,8 +53,9 @@ These are the only planned dependencies. Any other needs an engineer's approval.
 | Spending guard | Allows or refuses each call | Be skipped by any real call | S12 |
 | Model client | Sends one request and returns the reply, model, tokens and cost. Has a real and an offline version | Retry on its own | S9, S14 |
 | Run writer | Writes `protocol.md` and `budget.json` | Combine or count verdicts | S8, S9, S10, S16 |
-| Run uploader | Commits and pushes the 2 files of a finished real run | Touch any other file, force a push, or change a run's status | S21 |
-| Web pages | Start a run, show progress, show saved files | Call a model | S10, S14, S15 |
+| Run store | Saves runs and attempts, and allows only one active real run | Delete a real run | S9, S12, S15 |
+| Run uploader | Sends the 2 files of a finished real run to GitHub | Touch any other file or branch, or change a run's status | S21 |
+| Web pages | Show saved runs by mode, start a run, show progress | Call a model | S10, S14, S15 |
 
 ### Folders
 
@@ -64,7 +69,7 @@ runs/          one folder per real run, committed as evidence
 docs/design/   approved examples of the output
 ```
 
-Offline runs go to a separate folder that Git ignores, so they cannot be mistaken for evidence.
+On an engineer's computer, runs are offline and go to a folder that Git ignores, so they cannot be mistaken for evidence.
 
 ## 4. Flow of a run
 
@@ -79,20 +84,19 @@ Calls run one at a time. `SPEC.md` allows them to run in parallel, but a single 
 
 ### One attempt
 
-1. The spending guard computes the highest possible cost and records it in `budget.json`.
+1. The spending guard computes the highest possible cost and records it in the database.
 2. The client sends the request.
 3. The actual tokens and cost replace the highest possible cost.
 4. The validator checks the response. If it fails, the next attempt states the broken rule. An agent has at most 3 attempts.
 
-### Automatic upload
+### Saving and automatic upload
 
-- Real runs are made on one branch, `experiments`, and uploaded there. `main` stays protected, and the results reach it through a reviewed pull request.
-- A real run starts only on that branch, with no uncommitted changes and with everything from GitHub already pulled. All runs are then present, so the spending sum is complete, and each run can be traced to the exact code and prompts it used.
-- The uploader checks the 2 files for secrets, then makes 1 commit that names the run, its mode and its status.
-- Incomplete runs are uploaded too, so that no result can be left out quietly.
-- If the upload fails, the run stays saved on the computer and the page says so. The next real run waits until the upload succeeds.
+- The database holds every run and every attempt, so a run survives a restart of the server. The site reads all saved runs from it.
+- After a real run, complete or not, the run uploader sends the same 2 files to the branch `experiments` on GitHub, as 1 commit that names the run, its mode and its status. The course grades only the repository, so the evidence must be there and not only on the site.
+- `main` stays protected. The results reach it through a reviewed pull request.
+- If the upload fails, the run stays in the database, the site says so, and the next real run waits until the upload succeeds.
 - Offline runs are never uploaded.
-- The other engineer sees new runs on her own site after `git pull` on that branch.
+- The protocol names the version of the code that made the run.
 
 ## 5. How judges stay isolated
 
@@ -112,25 +116,37 @@ Calls run one at a time. `SPEC.md` allows them to run in parallel, but a single 
 | An advocate fails 3 times | Engine | `INCOMPLETE`, no judge is called |
 | A judge fails 3 times | Engine | `NOT GIVEN`, other judges continue, `INCOMPLETE` |
 | A limit could be passed | Spending guard | No call, `INCOMPLETE` |
-| The program stops in the middle | The unfinished run folder found at the next start | Marked `INCOMPLETE`, never resumed |
+| The server stops in the middle | The unfinished run found in the database at the next start | Marked `INCOMPLETE`, never resumed |
 
 ### Keeping under 5 US dollars
 
+Three barriers, each of which works if the others fail:
+
+1. **OpenRouter account:** only 5 US dollars are loaded, and automatic top-up is off. There is no more money to spend.
+2. **OpenRouter key:** the key has a credit limit of 5 US dollars.
+3. **Spending guard:** before each call it adds up the money already spent and the highest possible cost of the call. Above 5 US dollars, or above the run's own limit, the call is not made.
+
+How the guard counts:
+
 - **Highest possible cost of a call:** a safe over-estimate of the input tokens, plus the maximum output tokens, at the prices in the configuration.
-- **Money already spent:** the sum of all `budget.json` files of real runs.
+- **Money already spent:** the sum of all real attempts in the database. There is one site and one database, so nothing is missed.
 - **Unknown cost:** a call with no reported cost, such as a timeout, stays counted at its highest possible cost.
 - **Price changes:** each request states the highest price we accept, so a more expensive provider is refused.
-- **Two computers:** each one sees only the runs in its own copy. Real runs are therefore made from one computer, after `git pull`, and uploaded automatically. The 5 dollar limit on the OpenRouter key protects both.
+- **Parallel runs:** the database allows only one active real run.
+
+The engineers' computers use offline mode only and hold no OpenRouter key. OpenRouter also limits a single call to a part of the remaining balance, so late calls may be refused before the full 5 US dollars are used.
 
 ## 7. Security
 
 | Risk | Protection | Serves |
 |---|---|---|
-| The API key leaks | Read on the server from `.env`, which Git ignores. Never logged or sent to a page. A check blocks commits that contain a key | S14 |
+| A secret leaks: the OpenRouter key, the Supabase key, the GitHub token or the access code | Kept only in Render's settings. Never logged or sent to a page. A check blocks commits that contain a secret | S14 |
+| The GitHub token is misused | It reaches only this repository, may only write files, and expires after the course. `main` is protected | S21 |
+| A visitor reads or changes the database directly | Only the server has the database key, and public access is turned off | S14 |
 | An argument carries instructions | Sent between clear markers as claims to weigh. Agents have no tools, and every response is validated | S13 |
 | Model text changes the page | Escaped in the protocol, and raw HTML is refused when it is shown | Section 7 of `SPEC.md` |
 | Model text imitates part of the protocol | Markdown symbols in model text are escaped, so it cannot add a heading or a verdict row | S10 |
-| A stranger spends our money | A real run needs the access code. Without a code or key in the settings, real runs are off | Section 6 of `SPEC.md` |
+| A stranger spends our money | A real run needs the access code. Repeated wrong codes are blocked for a while. Without a code or key in the settings, real runs are off. At worst, a leaked code costs what is left of the 5 US dollars | Section 6 of `SPEC.md` |
 | A crafted address opens other files | Only run IDs of the expected form are accepted | S15 |
 
 ## 8. Tests and gates
@@ -142,7 +158,17 @@ Calls run one at a time. `SPEC.md` allows them to run in parallel, but a single 
 
 ## 9. Where it runs
 
-The application runs only on the engineers' own computers and accepts connections only from the computer it runs on. All real runs are made from one of them. The saved runs are in the public repository, so anyone can read them without the application. The site itself is not published on the internet.
+One shared site on Render, at a public address. Anyone with the address can read saved runs and start an offline run. Only someone with the access code can start a real run.
+
+| Service | Role | Limits of the free plan, read on 2026-12-28 |
+|---|---|---|
+| Render | Runs the application, deployed from `main` | Sleeps after 15 minutes without visitors, then takes about 1 minute to wake. Local files are lost on every restart, so runs are not kept there |
+| Supabase | Database | A project is paused after 1 week without activity and must be resumed by hand |
+| GitHub | Code, and the 2 files of every real run | |
+
+- The progress page refreshes during a run, which keeps the server awake.
+- Do not merge into `main` during a real run: the new deployment would interrupt it.
+- Before the submission, check that the site opens and Supabase is not paused. The files on GitHub do not depend on either.
 
 ## 10. What OpenRouter provides
 
@@ -156,7 +182,7 @@ Read in the OpenRouter documentation on 2026-12-28. Confirm each with the chosen
 | Refuse providers that ignore our settings | `provider.require_parameters` |
 | Refuse higher prices | `provider.max_price` |
 | No replacement model | We send 1 model and no list of fallbacks |
-| A limit outside our code | A credit limit on the API key |
+| A limit outside our code | A credit limit on the API key, and a prepaid balance |
 
 A different provider may serve the same model. That is allowed.
 
