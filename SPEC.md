@@ -100,7 +100,7 @@ There is no fallback model: a replacement would change the assignment that the e
 - All real calls of the project together never cost more than 5 US dollars.
 - Each run also has its own cost limit, set in configuration.
 - Before each call, the highest possible cost of that call is added to what was already spent and to calls still in progress. If the sum passes a limit, the call is not made.
-- The OpenRouter key is also given a credit limit of 5 US dollars, as a second barrier outside our code.
+- Only 5 US dollars are loaded into the OpenRouter account and automatic top-up is off, as a barrier outside our code.
 
 ## 6. Screens
 
@@ -207,6 +207,7 @@ The reviewing agent never edits an answer, changes a verdict or says which verdi
 | 2026-12-28 | Where does the website run? | Only on the engineers' own computers; paid runs from one computer |
 | 2026-12-28 | How do real runs reach GitHub? | Automatically after each real run |
 | 2026-12-28 | Should the website be shared? | Yes, one public site that also makes the paid runs. This replaces the decision to run only on the engineers' own computers |
+| 2026-12-28 | Which barriers protect the budget? | A prepaid balance of 5 US dollars and the check in the program. No separate limit on the key |
 
 ## 12. Open questions
 

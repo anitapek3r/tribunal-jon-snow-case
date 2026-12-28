@@ -1,6 +1,6 @@
 # Architecture
 
-Status: draft 4, 2026-12-28. Awaiting approval.
+Status: version 1, approved by the engineers on 2026-12-28.
 
 It says how the system is built. What it must do is in [`SPEC.md`](SPEC.md); codes such as S4 refer to the criteria there. If the two disagree, `SPEC.md` wins.
 
@@ -120,11 +120,10 @@ Calls run one at a time. `SPEC.md` allows them to run in parallel, but a single 
 
 ### Keeping under 5 US dollars
 
-Three barriers, each of which works if the others fail:
+Two barriers, each of which works if the other fails:
 
 1. **OpenRouter account:** only 5 US dollars are loaded, and automatic top-up is off. There is no more money to spend.
-2. **OpenRouter key:** the key has a credit limit of 5 US dollars.
-3. **Spending guard:** before each call it adds up the money already spent and the highest possible cost of the call. Above 5 US dollars, or above the run's own limit, the call is not made.
+2. **Spending guard:** before each call it adds up the money already spent and the highest possible cost of the call. Above 5 US dollars, or above the run's own limit, the call is not made.
 
 How the guard counts:
 
@@ -182,7 +181,7 @@ Read in the OpenRouter documentation on 2026-12-28. Confirm each with the chosen
 | Refuse providers that ignore our settings | `provider.require_parameters` |
 | Refuse higher prices | `provider.max_price` |
 | No replacement model | We send 1 model and no list of fallbacks |
-| A limit outside our code | A credit limit on the API key, and a prepaid balance |
+| A limit outside our code | A prepaid balance with automatic top-up off |
 
 A different provider may serve the same model. That is allowed.
 
