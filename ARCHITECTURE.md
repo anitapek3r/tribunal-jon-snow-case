@@ -104,7 +104,8 @@ Calls run one at a time. `SPEC.md` allows them to run in parallel, but a single 
 - The function that builds a judge's input accepts only the judge's prompt, the charge sheet, the 4 arguments and the format. It has no parameter for a ruling, so passing one is not possible by mistake.
 - Advocates' inputs are built by a separate function that has no parameter for arguments.
 - A retry contains the agent's own rejected response and the broken rule, and nothing from another agent.
-- Tests inspect the recorded input of every agent.
+- The message builder returns, with each input, a list of the parts it put in. The run writer prints this list in the protocol, so a reader can check the isolation of every run.
+- Tests inspect the recorded input of every agent and compare it with that list.
 
 ## 6. Failures and spending
 

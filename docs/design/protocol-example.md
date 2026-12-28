@@ -111,6 +111,21 @@ every reference such as [F2] can be checked without opening another file.
 | Judge B | 1.0 | `example/model-x` | `example/model-x` | 1 |
 | Judge C | 1.0 | `example/model-x` | `example/model-x` | 2 |
 
+**What each agent received**
+
+| Agent | Input |
+|---|---|
+| Jon Snow | Own prompt, charge sheet, advocate format |
+| Tyrion Lannister | Own prompt, charge sheet, advocate format |
+| Daenerys Targaryen | Own prompt, charge sheet, advocate format |
+| Grey Worm | Own prompt, charge sheet, advocate format |
+| Judge A | Own prompt, charge sheet, the 4 arguments, verdict format |
+| Judge B | Own prompt, charge sheet, the 4 arguments, verdict format |
+| Judge C | Own prompt, charge sheet, the 4 arguments, verdict format |
+
+A second or third attempt also receives the agent's own rejected answer and the broken rule. No
+agent received another judge's ruling.
+
 **Rejected answers**
 
 | Agent | Attempt | Reason |
