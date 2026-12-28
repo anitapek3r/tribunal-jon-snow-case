@@ -1,6 +1,6 @@
 # Intent
 
-Status: written by the project partner and adapted in the merge with Shir's plans. Awaiting approval. Revised after each build.
+Status: written by the project partner and adapted in the merge with Shir's plans. Approved by the engineers on 2026-12-28. Revised after each build.
 
 Sources: the course program page, study modules 6 and 9, and the Jon Snow case asset pack (TRB-JS-001, version 1.0). The main user and the single-case scope were chosen by the engineers.
 

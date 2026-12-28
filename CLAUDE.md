@@ -12,9 +12,9 @@ Read `SPEC.md` before any task; it decides what to build. `INTENT.md` says why, 
 4. **A verdict is exactly `JUSTIFIED` or `NOT JUSTIFIED`.** Anything else is a failed response. Never guess a verdict from the reasoning.
 5. **Each run produces 2 files:** the protocol and the budget.
 6. **The panel, protocol, charge sheet and case are fixed by the course.** Do not reword the facts or the profiles.
-7. **No real model call without Shir's approval for that run.** The whole project may spend 5 US dollars.
+7. **No real model call without an engineer's approval for that run.** The whole project may spend 5 US dollars.
 8. **Never read, print or commit `.env` or an API key.** A committed key is exposed for good.
-9. **Never push, create a remote or publish without Shir's explicit approval.**
+9. **Never push, create a remote or publish without an engineer's explicit approval.** One engineer's approval is enough here and for paid runs.
 
 ## The panel
 
@@ -28,8 +28,8 @@ Judges apply principles drawn from these thinkers. They do not pretend to be the
 
 ## Current state
 
-- Specification: version 4, merged from both partners' drafts, awaiting approval.
-- Output examples in `docs/design/`: draft, awaiting approval.
+- Specification: version 4, merged from both partners' drafts, approved 2026-12-28.
+- Output examples in `docs/design/`: approved 2026-12-28.
 - Next: `ARCHITECTURE.md`, then the charge sheet and the 7 prompts. No code or tests yet.
 - Commands: none yet. Add the exact test, lint and run commands here once they exist.
 - Not decided: technology stack, storage and models. Do not assume them.
