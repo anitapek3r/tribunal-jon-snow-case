@@ -1,0 +1,92 @@
+{
+  "note": "DESIGN EXAMPLE. All numbers are invented. No model was called.",
+  "case": "TRB-JS-001",
+  "experiment": 1,
+  "run": 2,
+  "status": "complete",
+  "attempts": [
+    {
+      "agent": "Jon Snow",
+      "attempt": 1,
+      "model": "example/model-x",
+      "result": "accepted",
+      "input_tokens": 2400,
+      "output_tokens": 1100,
+      "cost_usd": 0.0158
+    },
+    {
+      "agent": "Tyrion Lannister",
+      "attempt": 1,
+      "model": "example/model-x",
+      "result": "accepted",
+      "input_tokens": 2450,
+      "output_tokens": 1200,
+      "cost_usd": 0.0169
+    },
+    {
+      "agent": "Daenerys Targaryen",
+      "attempt": 1,
+      "model": "example/model-x",
+      "result": "accepted",
+      "input_tokens": 2430,
+      "output_tokens": 1150,
+      "cost_usd": 0.01636
+    },
+    {
+      "agent": "Grey Worm",
+      "attempt": 1,
+      "model": "example/model-x",
+      "result": "accepted",
+      "input_tokens": 2410,
+      "output_tokens": 1000,
+      "cost_usd": 0.01482
+    },
+    {
+      "agent": "Judge A",
+      "attempt": 1,
+      "model": "example/model-x",
+      "result": "accepted",
+      "input_tokens": 6100,
+      "output_tokens": 1300,
+      "cost_usd": 0.0252
+    },
+    {
+      "agent": "Judge B",
+      "attempt": 1,
+      "model": "example/model-x",
+      "result": "accepted",
+      "input_tokens": 6150,
+      "output_tokens": 1350,
+      "cost_usd": 0.0258
+    },
+    {
+      "agent": "Judge C",
+      "attempt": 1,
+      "model": "example/model-x",
+      "result": "rejected",
+      "input_tokens": 6120,
+      "output_tokens": 900,
+      "cost_usd": 0.02124
+    },
+    {
+      "agent": "Judge C",
+      "attempt": 2,
+      "model": "example/model-x",
+      "result": "accepted",
+      "input_tokens": 6200,
+      "output_tokens": 1250,
+      "cost_usd": 0.0249
+    }
+  ],
+  "run_total": {
+    "input_tokens": 34260,
+    "output_tokens": 9250,
+    "cost_usd": 0.16102
+  },
+  "project_spending": {
+    "cap_usd": 10.0,
+    "before_this_run_usd": 0.13,
+    "after_this_run_usd": 0.29102,
+    "remaining_usd": 9.70898
+  }
+}
