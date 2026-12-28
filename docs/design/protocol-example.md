@@ -101,15 +101,15 @@ every reference such as [F2] can be checked without opening another file.
 
 ## How this run was made
 
-| Agent | Prompt version | Model requested | Model that answered | Attempts |
-|---|---|---|---|---|
-| Jon Snow | 1.0 | `example/model-x` | `example/model-x` | 1 |
-| Tyrion Lannister | 1.0 | `example/model-x` | `example/model-x` | 1 |
-| Daenerys Targaryen | 1.0 | `example/model-x` | `example/model-x` | 1 |
-| Grey Worm | 1.0 | `example/model-x` | `example/model-x` | 1 |
-| Judge A | 1.0 | `example/model-x` | `example/model-x` | 1 |
-| Judge B | 1.0 | `example/model-x` | `example/model-x` | 1 |
-| Judge C | 1.0 | `example/model-x` | `example/model-x` | 2 |
+| Agent | Prompt version | Format version | Model requested | Model that answered | Attempts |
+|---|---|---|---|---|---|
+| Jon Snow | 1.0 | 1.1 | `example/model-x` | `example/model-x` | 1 |
+| Tyrion Lannister | 1.0 | 1.1 | `example/model-x` | `example/model-x` | 1 |
+| Daenerys Targaryen | 1.0 | 1.1 | `example/model-x` | `example/model-x` | 1 |
+| Grey Worm | 1.0 | 1.1 | `example/model-x` | `example/model-x` | 1 |
+| Judge A | 1.0 | 1.1 | `example/model-x` | `example/model-x` | 1 |
+| Judge B | 1.0 | 1.1 | `example/model-x` | `example/model-x` | 1 |
+| Judge C | 1.0 | 1.1 | `example/model-x` | `example/model-x` | 2 |
 
 **What each agent received**
 
