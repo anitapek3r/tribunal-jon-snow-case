@@ -69,7 +69,7 @@ Calls within step 2, and within step 3, may run in parallel. Judges always recei
 |---|---|
 | Verdict | Exactly `JUSTIFIED` or `NOT JUSTIFIED` |
 | Main principle | Present |
-| Reasons | At least 2, each citing at least 1 fact ID. A reason may also name an event in the series **[assumption]** |
+| Reasons | At least 2, each citing at least 1 fact ID from `F1` to `F8`. Naming an event in the series does not replace the fact ID |
 | Strongest objection | Stated and answered; both parts present |
 | Doubt | Present |
 
@@ -200,6 +200,7 @@ The reviewing agent never edits an answer, changes a verdict or says which verdi
 | 2026-12-28 | What is the spending cap? | 5 US dollars in total, lowered from 10 |
 | 2026-12-28 | What form does the application take? | A simple website, replacing the earlier choice of a command-line program |
 | 2026-12-28 | How often is a failed response retried? | Up to 2 times |
+| 2026-12-28 | Must every judge's reason cite an agreed fact? | Yes, at least 1 of F1 to F8. Decided by both partners |
 
 ## 12. Open questions
 
