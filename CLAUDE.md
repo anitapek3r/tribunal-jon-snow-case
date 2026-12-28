@@ -40,6 +40,8 @@ Judges apply principles drawn from these thinkers. They do not pretend to be the
   - Lint and format: `ruff check .` and `ruff format --check .`
   - Types: `mypy`
   - Offline run: `python -m tribunal --mode single-model` or `--mode multi-model`
+- GitHub Actions runs the tests, lint, format, types and a search for secrets on every pushed branch (`.github/workflows/checks.yml`).
+- `main` cannot be deleted or force-pushed. The rule that a failing check blocks a merge is not set yet.
 - Not decided: the 7 models and the cost limit of a run. Do not assume them.
 
 Update this section in the same commit that changes the state.
