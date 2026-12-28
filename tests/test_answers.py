@@ -1,6 +1,8 @@
 """S5 and S6: one test for each rule of section 4."""
 
+import contextlib
 import json
+import time
 from typing import Any
 
 import pytest
@@ -80,6 +82,48 @@ def test_s5_s6_bad_judge_answer_is_rejected_with_a_reason(text: str) -> None:
 def test_limits_are_not_stricter_than_the_specification() -> None:
     check_advocate(changed(advocate(), closing=" ".join(["word"] * 120)))
     check_judge(changed(judge(), reasons=[{"reason": "A reason.", "facts": ["F1", "F8"]}] * 5))
+
+
+@pytest.mark.parametrize(
+    "position",
+    [
+        "The killing, as St. Crispin might say, was justified.",
+        "Jon, i.e. Aegon Targaryen, was justified.",
+        "He was right… and it cost him everything.",
+        "He was right... and it cost him everything.",
+        'He asked "Will you stop?" and she refused, so it was justified.',
+        "Her promise “I will free them all.” was a threat, so it was justified.",
+        "He feared fire, war, etc. and so it was justified.",
+    ],
+)
+def test_1_sentence_may_hold_a_mark_that_does_not_end_it(position: str) -> None:
+    assert check_advocate(changed(advocate(), position=position)).position == position
+
+
+@pytest.mark.parametrize(
+    "position",
+    [
+        "It was right. He had to.",
+        "it was right. he had to.",
+        "Was it right? It was.",
+        "It was right! He had to.",
+        "It was right… He had to.",
+        "She said “I will free them all.” He had to act.",
+        "It was right.\n\nHe had to.",
+        "He feared fire, war, etc. He had to act.",
+    ],
+)
+def test_s5_a_position_of_2_sentences_is_rejected(position: str) -> None:
+    with pytest.raises(Rejected, match="1 sentence"):
+        check_advocate(changed(advocate(), position=position))
+
+
+@pytest.mark.parametrize("piece", ["a", "a.", ".", ".'", "a. ", "? "])
+def test_a_very_long_position_is_checked_quickly(piece: str) -> None:
+    started = time.monotonic()
+    with contextlib.suppress(Rejected):
+        check_advocate(changed(advocate(), position=piece * 16_000))
+    assert time.monotonic() - started < 1
 
 
 def test_the_broken_rule_is_named() -> None:

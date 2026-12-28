@@ -8,6 +8,9 @@ from pydantic import AfterValidator, BaseModel, ConfigDict, Field, ValidationErr
 
 MAX_CLOSING_WORDS = 120
 
+# A full stop after one of these does not end a sentence.
+ABBREVIATIONS = {"mr", "mrs", "ms", "dr", "st", "vs", "i.e", "e.g", "cf"}
+
 
 class Rejected(Exception):
     """The answer breaks a rule. The message names the rule and is sent with the retry."""
@@ -19,10 +22,24 @@ def _not_blank(text: str) -> str:
     return text
 
 
-def _one_sentence(text: str) -> str:
-    if re.search(r"[.!?…][\"'”’)\]]*\s+\S", text.strip()):
-        raise ValueError("must be exactly 1 sentence")
-    return text
+def _one_sentence(answer: str) -> str:
+    text = answer.strip()
+    for mark in re.finditer(r"(?<![.!?…])([.!?…]+)([\"'”’)\]]*)\s", text):
+        if _ends_sentence(text, mark):
+            raise ValueError("must be exactly 1 sentence")
+    return answer
+
+
+def _ends_sentence(text: str, mark: re.Match[str]) -> bool:
+    """Says whether a mark in the middle of a text ends a sentence there."""
+    following = re.compile(r"\w").search(text, mark.end())
+    goes_on = following is not None and following[0].islower()
+    if mark[1] != ".":
+        return not goes_on
+    before = re.split(r"[^\w.]", text[max(0, mark.start() - 8) : mark.start()])[-1].lower()
+    if before in ABBREVIATIONS:
+        return False
+    return not (goes_on and (mark[2] != "" or before == "etc"))
 
 
 def _short_closing(text: str) -> str:
