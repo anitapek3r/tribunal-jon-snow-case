@@ -18,7 +18,7 @@ and ask which one is wrong.
 
 ## Current state
 
-- Specification: version 2, approved 2026-12-28.
+- Specification: version 3, approved 2026-12-28.
 - Output design: draft examples in `docs/design/`, awaiting approval.
 - Next: write the charge sheet and the 7 prompts as files. Code and tests: not started.
 - Commands: none yet. Add the exact test, lint and run commands here once they exist.

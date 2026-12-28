@@ -84,9 +84,9 @@
     "cost_usd": 0.16102
   },
   "project_spending": {
-    "cap_usd": 10.0,
+    "cap_usd": 5.0,
     "before_this_run_usd": 0.13,
     "after_this_run_usd": 0.29102,
-    "remaining_usd": 9.70898
+    "remaining_usd": 4.70898
   }
 }

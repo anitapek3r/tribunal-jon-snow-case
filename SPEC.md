@@ -1,6 +1,6 @@
 # Tribunal specification
 
-Status: version 2, approved by Shir on 2026-12-28.
+Status: version 3, approved by Shir on 2026-12-28.
 Case: TRB-JS-001. Source document: the Jon Snow case asset pack (PDF in this repository).
 
 ## 1. Goal and reason
@@ -74,7 +74,7 @@ An answer is accepted only if it has all of these:
 
 ### Money
 
-22. Total spending on real model calls, across all runs, never exceeds 10 US dollars.
+22. Total spending on real model calls, across all runs, never exceeds 5 US dollars.
 23. Before each call, the program adds the highest possible cost of that call to the
     amount already spent. If the sum is above the cap, it does not make the call.
 
@@ -171,6 +171,8 @@ An answer is accepted only if it has all of these:
 | 2026-12-27 | What is the spending cap? | 10 US dollars in total |
 | 2026-12-27 | What language is the output? | English |
 | 2026-12-28 | Who reviews the first real run? | An agent lists suspicions; Shir and her partner decide |
+| 2026-12-28 | Is there a middle stage with 2 models? | No, only 1 model and then 7 |
+| 2026-12-28 | Is the spending cap still 10 US dollars? | No, it is lowered to 5 US dollars in total |
 
 ## Open questions
 
