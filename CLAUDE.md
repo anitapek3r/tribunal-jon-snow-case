@@ -42,6 +42,7 @@ Update this section in the same commit that changes the state.
 - Change `SPEC.md` first when a requirement changes, then the code.
 - Commit the working state before every agent run that changes several files, adds a dependency or touches something that works.
 - Work on a branch. The engineers work side by side and review together, so an approved branch is merged straight into `main`, without a pull request.
+- Merge into `main` with `git merge --ff-only`, so that `main` receives exactly the commit that was checked. If Git refuses, merge `main` into the branch, wait for the checks again, then retry.
 - Write tests from the specification before the code. Tests never call a paid model.
 - After each change, run the checks and show the command with its output.
 - Send all model calls through one client, so that every call is logged and budgeted.
