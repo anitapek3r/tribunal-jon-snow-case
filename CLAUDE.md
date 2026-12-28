@@ -1,62 +1,64 @@
-# Tribunal
+# The Tribunal
 
-A Python command-line program that puts one case before 7 agents, 4 advocates and
-3 judges, and reports 3 separate verdicts. It is a course project, graded on the working
-trail in this repository as well as on the result.
+A simple website that puts one hard decision before 7 AI agents and returns 3 separate, reasoned verdicts. The case is TRB-JS-001: was Jon Snow justified in killing Daenerys Targaryen (HBO series)? It is a course project for Agentic Software Engineering, built by Shir and her project partner, "the engineers". The working trail in this repository is graded as well as the result.
 
-Read `SPEC.md` before any task. It decides what to build. If code and spec disagree, stop
-and ask which one is wrong.
+Read `SPEC.md` before any task; it decides what to build. `INTENT.md` says why, `ROADMAP.md` says in what order. If code and spec disagree, stop and ask which one is wrong.
 
-## Rules that must never break
+## Rules that never change
 
-- Never combine the 3 verdicts: no majority, score or average, in code or in text.
-- Never show a judge another judge's ruling, or an advocate another advocate's argument.
-- Never infer a verdict from prose. Demand the fixed form twice, then record a failure.
-- Never make a real model call without Shir's approval for that run. It costs money.
-- Never read, print or commit `.env` or an API key.
-- Never push, create a remote or publish anything without Shir's explicit approval.
+1. **Never combine the 3 verdicts.** No majority, score, summary verdict or "final decision", in code, UI or files.
+2. **Judges are isolated.** A judge receives the charge sheet, all 4 arguments and the verdict format. It never sees another judge's ruling.
+3. **Advocates run separately**, each with the same charge sheet.
+4. **A verdict is exactly `JUSTIFIED` or `NOT JUSTIFIED`.** Anything else is a failed response. Never guess a verdict from the reasoning.
+5. **Each run produces 2 files:** the protocol and the budget.
+6. **The panel, protocol, charge sheet and case are fixed by the course.** Do not reword the facts or the profiles.
+7. **No real model call without Shir's approval for that run.** The whole project may spend 5 US dollars.
+8. **Never read, print or commit `.env` or an API key.** A committed key is exposed for good.
+9. **Never push, create a remote or publish without Shir's explicit approval.**
+
+## The panel
+
+| Role | Agents |
+|---|---|
+| Defense | Jon Snow, Tyrion Lannister |
+| Prosecution | Daenerys Targaryen, Grey Worm |
+| Judges | A: Duty and Right (Kant), B: Harm and Liberty (Mill), C: Power and Responsibility (Arendt) |
+
+Judges apply principles drawn from these thinkers. They do not pretend to be them.
 
 ## Current state
 
-- Specification: version 3, approved 2026-12-28.
-- Output design: draft examples in `docs/design/`, awaiting approval.
-- Next: write the charge sheet and the 7 prompts as files. Code and tests: not started.
+- Specification: version 4, merged from both partners' drafts, awaiting approval.
+- Output examples in `docs/design/`: draft, awaiting approval.
+- Next: `ARCHITECTURE.md`, then the charge sheet and the 7 prompts. No code or tests yet.
 - Commands: none yet. Add the exact test, lint and run commands here once they exist.
+- Not decided: technology stack, storage and models. Do not assume them.
 
 Update this section in the same commit that changes the state.
 
 ## How to work
 
-1. Change `SPEC.md` first when a requirement changes, then the code.
-2. Commit the working state before any task that touches several files, adds a dependency
-   or changes something that already works.
-3. Do non-trivial work on a branch. Shir decides what is merged into `main`.
-4. Write tests from the spec before the code. Take expected values from the spec, never
-   from the program's output.
-5. Use the fake model in every automated test.
-6. After each change, run the checks and show the command with its output.
-7. When a lesson is learned, record it as a rule here or as a pitfall in `SPEC.md`.
-
-Use one agent by default. Add another only for a stated reason, such as a fresh review.
+- Change `SPEC.md` first when a requirement changes, then the code.
+- Commit the working state before every agent run that changes several files, adds a dependency or touches something that works.
+- Work on a branch. The engineers decide what is merged into `main`.
+- Write tests from the specification before the code. Tests never call a paid model.
+- After each change, run the checks and show the command with its output.
+- Send all model calls through one client, so that every call is logged and budgeted.
+- Reject and record bad answers. Never repair them silently.
+- Use one agent by default. Add another only for a stated reason, such as a fresh review.
+- Take answers from the course material and the case pack first. Ask the engineers about real choices that these leave open.
+- When an engineer corrects the agent, add the rule it implies to this file.
+- At the end of each turn, review this file: remove what is stale, add what is missing.
+- Write to the engineers in Hebrew. Keep repository files in English.
 
 ## Commits
 
-- One logical change per commit.
-- The subject says what changed. The body says why.
+- One logical change per commit. The subject says what changed, the body says why.
 - Describe what really happened, including failures. Never backdate or rewrite history.
 
-## What good work looks like
+## Stop and ask
 
-- Small, plain Python with type hints and few dependencies.
-- Prompts, charge sheet and model assignments live in files, not inside code.
-- Errors name the agent, the attempt and the reason.
-- Bad answers are rejected and recorded, never repaired silently.
-- A test fails when the behavior it protects is broken.
-
-## Stop and ask Shir
-
-- Before changing the wording of the charge sheet or a profile. The course fixes them.
-- Before adding a dependency or anything listed as out of scope.
+- Before adding a dependency or anything outside the specification.
 - Before weakening, skipping or deleting a test.
 - After 2 failed attempts to fix the same problem.
 - When the spec does not answer a question that affects results.

@@ -1,83 +1,136 @@
 {
   "note": "DESIGN EXAMPLE. All numbers are invented. No model was called.",
   "case": "TRB-JS-001",
-  "experiment": 1,
+  "run_id": "example-single-2",
+  "mode": "single-model",
   "run": 2,
-  "status": "complete",
+  "status": "COMPLETE",
   "attempts": [
     {
       "agent": "Jon Snow",
       "attempt": 1,
       "model": "example/model-x",
-      "result": "accepted",
       "input_tokens": 2400,
       "output_tokens": 1100,
-      "cost_usd": 0.0158
+      "cost_usd": 0.0158,
+      "duration_seconds": 21,
+      "outcome": "accepted"
     },
     {
       "agent": "Tyrion Lannister",
       "attempt": 1,
       "model": "example/model-x",
-      "result": "accepted",
       "input_tokens": 2450,
       "output_tokens": 1200,
-      "cost_usd": 0.0169
+      "cost_usd": 0.0169,
+      "duration_seconds": 24,
+      "outcome": "accepted"
     },
     {
       "agent": "Daenerys Targaryen",
       "attempt": 1,
       "model": "example/model-x",
-      "result": "accepted",
       "input_tokens": 2430,
       "output_tokens": 1150,
-      "cost_usd": 0.01636
+      "cost_usd": 0.01636,
+      "duration_seconds": 22,
+      "outcome": "accepted"
     },
     {
       "agent": "Grey Worm",
       "attempt": 1,
       "model": "example/model-x",
-      "result": "accepted",
       "input_tokens": 2410,
       "output_tokens": 1000,
-      "cost_usd": 0.01482
+      "cost_usd": 0.01482,
+      "duration_seconds": 19,
+      "outcome": "accepted"
     },
     {
       "agent": "Judge A",
       "attempt": 1,
       "model": "example/model-x",
-      "result": "accepted",
       "input_tokens": 6100,
       "output_tokens": 1300,
-      "cost_usd": 0.0252
+      "cost_usd": 0.0252,
+      "duration_seconds": 31,
+      "outcome": "accepted"
     },
     {
       "agent": "Judge B",
       "attempt": 1,
       "model": "example/model-x",
-      "result": "accepted",
       "input_tokens": 6150,
       "output_tokens": 1350,
-      "cost_usd": 0.0258
+      "cost_usd": 0.0258,
+      "duration_seconds": 33,
+      "outcome": "accepted"
     },
     {
       "agent": "Judge C",
       "attempt": 1,
       "model": "example/model-x",
-      "result": "rejected",
       "input_tokens": 6120,
       "output_tokens": 900,
-      "cost_usd": 0.02124
+      "cost_usd": 0.02124,
+      "duration_seconds": 20,
+      "outcome": "rejected"
     },
     {
       "agent": "Judge C",
       "attempt": 2,
       "model": "example/model-x",
-      "result": "accepted",
       "input_tokens": 6200,
       "output_tokens": 1250,
-      "cost_usd": 0.0249
+      "cost_usd": 0.0249,
+      "duration_seconds": 30,
+      "outcome": "accepted"
     }
   ],
+  "agent_totals": {
+    "Jon Snow": {
+      "attempts": 1,
+      "input_tokens": 2400,
+      "output_tokens": 1100,
+      "cost_usd": 0.0158
+    },
+    "Tyrion Lannister": {
+      "attempts": 1,
+      "input_tokens": 2450,
+      "output_tokens": 1200,
+      "cost_usd": 0.0169
+    },
+    "Daenerys Targaryen": {
+      "attempts": 1,
+      "input_tokens": 2430,
+      "output_tokens": 1150,
+      "cost_usd": 0.01636
+    },
+    "Grey Worm": {
+      "attempts": 1,
+      "input_tokens": 2410,
+      "output_tokens": 1000,
+      "cost_usd": 0.01482
+    },
+    "Judge A": {
+      "attempts": 1,
+      "input_tokens": 6100,
+      "output_tokens": 1300,
+      "cost_usd": 0.0252
+    },
+    "Judge B": {
+      "attempts": 1,
+      "input_tokens": 6150,
+      "output_tokens": 1350,
+      "cost_usd": 0.0258
+    },
+    "Judge C": {
+      "attempts": 2,
+      "input_tokens": 12320,
+      "output_tokens": 2150,
+      "cost_usd": 0.04614
+    }
+  },
   "run_total": {
     "input_tokens": 34260,
     "output_tokens": 9250,

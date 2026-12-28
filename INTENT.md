@@ -1,8 +1,8 @@
 # Intent
 
-Status: approved by the engineer. Revised after each build.
+Status: written by the project partner and adapted in the merge with Shir's plans. Awaiting approval. Revised after each build.
 
-Sources: the course program page, study modules 6 and 9, and the Jon Snow case asset pack (TRB-JS-001, version 1.0). The main user and the single-case scope were chosen by the engineer.
+Sources: the course program page, study modules 6 and 9, and the Jon Snow case asset pack (TRB-JS-001, version 1.0). The main user and the single-case scope were chosen by the engineers.
 
 ## Problem statement
 
@@ -19,7 +19,7 @@ This is why the verdicts are never combined: a combined verdict would be one mor
 | Who | What they need |
 |---|---|
 | **Main user:** a person who faces hard decisions and wants to learn to weigh them | To follow the disagreement and its reasons without technical knowledge |
-| The engineer who builds and runs the Tribunal | To see what each run did, what failed and what it cost |
+| The engineers, Shir and her project partner, who build and run the Tribunal | To see what each run did, what failed and what it cost |
 | The lecturer, who reviews the repository | To trace each result to a specification, a prompt version and a check |
 | OpenRouter and the model providers, on whom each run depends | Not controlled by us: models can fail, change, or be withdrawn |
 | Kant, Mill and Arendt, whose ideas the judges use | Not to have verdicts presented as their own |
@@ -32,15 +32,15 @@ Each line can be checked by someone who did not write it.
 1. One run starts from the charge sheet for TRB-JS-001 and calls all 7 agents: 4 advocates and 3 judges.
 2. Each advocate's output has the 5 required parts: position, argument with 3 points, strongest point against, doubt, and a closing of 120 words or fewer.
 3. Each judge's output has the 5 required parts: verdict, main principle, at least 2 reasons, strongest objection, and doubt.
-4. Each verdict is exactly `JUSTIFIED` or `NOT JUSTIFIED`. Any other response is retried or recorded as failed, never guessed.
+4. Each verdict is exactly `JUSTIFIED` or `NOT JUSTIFIED`. Any other response is retried up to 2 times, then recorded as failed, never guessed.
 5. The recorded input of each judge contains the charge sheet and all 4 arguments, and no other judge's ruling.
 6. Each run writes 2 files: a protocol with the 3 verdicts side by side, and a budget with the tokens of each agent and the total cost.
 7. No file or screen contains a combined verdict, a vote count or a recommendation.
-8. The user can choose between 2 modes: **single-model** (1 model for all 7 roles) and **multi-model** (a different model for each role). Runs exist for both, and for the course's middle step of 1 model for advocates and 1 for judges. Their quality and cost are compared in writing.
+8. The user can choose between 2 modes: **single-model** (1 model for all 7 roles) and **multi-model** (a different model for each role). There are 3 complete runs of each. Their quality and cost are compared in writing.
 9. The 7 prompts are versioned, and each protocol names the prompt versions and models it used.
 10. The automated checks pass, and a deliberately malformed model response makes the relevant check fail.
-11. A failure is shown as a failure. Every retry and every replaced model is recorded in the run's files.
-12. Spending is bounded: a run stops before it passes its cost limit.
+11. A failure is shown as a failure. Every retry is recorded in the run's files, and a failed model is never replaced by another.
+12. Spending is bounded: a run stops before it passes its cost limit, and all real calls together cost no more than 5 US dollars.
 
 One check needs a human reader: a person who has not seen the project reads a protocol and can say where the 3 judges differ and why.
 
