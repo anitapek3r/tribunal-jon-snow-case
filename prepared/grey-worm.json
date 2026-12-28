@@ -1,0 +1,28 @@
+{
+  "position": "The killing was not justified because a sworn man may not kill his ruler on a fear about the future.",
+  "argument": [
+    {
+      "claim": "Jon swore loyalty, and he had his own claim to the throne.",
+      "facts": [
+        "F7"
+      ]
+    },
+    {
+      "claim": "She was alone with him and was not attacking.",
+      "facts": [
+        "F6"
+      ]
+    },
+    {
+      "claim": "He asked 1 time for mercy, and then he killed. He tried nothing else in public.",
+      "facts": [
+        "F5",
+        "F6"
+      ]
+    }
+  ],
+  "strongest_point_against": "She allowed terrible things in the city, and I killed men who had surrendered. I am not neutral.",
+  "reply": "I do not defend those deaths. Punishing them is 1 thing. Stopping an attack that is about to happen is another. No one has shown that attack.",
+  "doubt": "I do not know what order she would have given next.",
+  "closing": "She freed me, and I grieve for her. So do not take my word. Take the facts. She stood alone. She did not attack. He gave no warning. Fear is not proof. Ask him who gave him the right to decide for everyone."
+}

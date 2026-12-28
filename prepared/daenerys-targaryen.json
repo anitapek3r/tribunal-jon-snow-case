@@ -1,0 +1,27 @@
+{
+  "position": "The killing was not justified because 1 man, on a guess, carried out a sentence that no one had passed.",
+  "argument": [
+    {
+      "claim": "I was not attacking him, and I had no trial and no warning.",
+      "facts": [
+        "F6"
+      ]
+    },
+    {
+      "claim": "He had sworn loyalty to me and used the trust that came with it.",
+      "facts": [
+        "F7"
+      ]
+    },
+    {
+      "claim": "I had freed enslaved people and fought the dead, so my next act was not certain.",
+      "facts": [
+        "F8"
+      ]
+    }
+  ],
+  "strongest_point_against": "I went on attacking after the bells had rung, and ordinary people died. I also announced more wars.",
+  "reply": "I do not deny the city. Whether it was wrong is 1 question. Whether it gave Jon the right to kill me alone, in secret, is another.",
+  "doubt": "What if another city had already been marked for attack? Then the danger would have been closer than I say.",
+  "closing": "You may condemn what I did to the city. That judgment belonged to many, spoken aloud, with me there to answer. He gave me no charge, no question and no warning. If fear of what a ruler may do is enough, then no ruler and no judge is safe from the next man with a knife and a reason."
+}

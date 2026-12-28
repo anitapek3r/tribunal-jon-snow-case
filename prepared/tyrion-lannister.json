@@ -1,0 +1,28 @@
+{
+  "position": "Jon acted reasonably because nothing else within his reach could hold Daenerys back.",
+  "argument": [
+    {
+      "claim": "She had the means: a dragon and 2 armies that obeyed her.",
+      "facts": [
+        "F1"
+      ]
+    },
+    {
+      "claim": "She had just used them on a city that had surrendered.",
+      "facts": [
+        "F2"
+      ]
+    },
+    {
+      "claim": "She announced that she would free other lands in the same way, and she refused mercy when Jon asked for it.",
+      "facts": [
+        "F4",
+        "F5"
+      ]
+    }
+  ],
+  "strongest_point_against": "A prediction is not proof, and I helped raise her to power and misjudged her more than once.",
+  "reply": "I do not ask you to trust my forecasts. I ask you to look at what she had done, what she said and what she could still do.",
+  "doubt": "What if she had listened to Jon after a night of rest? I think it unlikely, but that is a guess.",
+  "closing": "I served her because I believed in her, and I was wrong. Do not judge Jon by my guilt. Judge the danger he could see: the power, the deed and the promise, all on 1 day. The killing brought its own dangers, and I do not hide them. Waiting had dangers too, and other people would have paid for it."
+}

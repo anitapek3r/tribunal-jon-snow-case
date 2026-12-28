@@ -1,0 +1,22 @@
+{
+  "main_principle": "Act only on a rule that everyone could follow.",
+  "reasons": [
+    {
+      "reason": "The rule \"kill a ruler when you expect her to do great harm\" would let anyone kill on a prediction. She was not attacking when she was stabbed.",
+      "facts": [
+        "F6"
+      ]
+    },
+    {
+      "reason": "Jon acted alone, with no warning and no hearing, against a person he had sworn to serve.",
+      "facts": [
+        "F6",
+        "F7"
+      ]
+    }
+  ],
+  "strongest_objection": "The city was destroyed after it had surrendered, so the danger was more than a prediction.",
+  "reply": "That act calls for judgment and restraint. It does not give 1 person the authority to carry out a sentence.",
+  "doubt": "If another attack had already begun, this would be defense and not punishment.",
+  "verdict": "NOT JUSTIFIED"
+}

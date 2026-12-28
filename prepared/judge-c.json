@@ -1,0 +1,21 @@
+{
+  "main_principle": "Violence cannot replace a shared political life.",
+  "reasons": [
+    {
+      "reason": "A single hand decided for everyone, in a closed room, with no word spoken in public.",
+      "facts": [
+        "F6"
+      ]
+    },
+    {
+      "reason": "Jon had a claim of his own and a sworn duty, so he owed others an open account before he acted.",
+      "facts": [
+        "F7"
+      ]
+    }
+  ],
+  "strongest_objection": "Daenerys had already closed that public space herself, by terror.",
+  "reply": "Her violence is hers to answer for. It does not turn a second act of violence into politics.",
+  "doubt": "I assume that someone was still free to oppose her in public. If no one was, the verdict may change.",
+  "verdict": "NOT JUSTIFIED"
+}

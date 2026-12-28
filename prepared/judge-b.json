@@ -1,0 +1,23 @@
+{
+  "main_principle": "Force is justified to stop harm to others.",
+  "reasons": [
+    {
+      "reason": "More mass killing was likely: she had just done it, and she announced that she would go on in the same way.",
+      "facts": [
+        "F2",
+        "F4"
+      ]
+    },
+    {
+      "reason": "Milder means were unlikely to work in time, because she commanded the dragon and the armies and had refused mercy.",
+      "facts": [
+        "F1",
+        "F5"
+      ]
+    }
+  ],
+  "strongest_objection": "The killing could itself bring revenge and a war over who rules next.",
+  "reply": "That harm was possible. The harm of leaving such power unchecked looked both more likely and greater, as things stood at that moment.",
+  "doubt": "I assume that she would have attacked again. If that was unlikely, the verdict changes.",
+  "verdict": "JUSTIFIED"
+}

@@ -1,0 +1,26 @@
+{
+  "note": "Offline mode only. These are not real models.",
+  "max_output_tokens": 4000,
+  "run_limit_usd": "1.00",
+  "project_cap_usd": "5.00",
+  "modes": {
+    "single-model": {
+      "jon-snow": "prepared/model-1",
+      "tyrion-lannister": "prepared/model-1",
+      "daenerys-targaryen": "prepared/model-1",
+      "grey-worm": "prepared/model-1",
+      "judge-a": "prepared/model-1",
+      "judge-b": "prepared/model-1",
+      "judge-c": "prepared/model-1"
+    },
+    "multi-model": {
+      "jon-snow": "prepared/model-1",
+      "tyrion-lannister": "prepared/model-2",
+      "daenerys-targaryen": "prepared/model-3",
+      "grey-worm": "prepared/model-4",
+      "judge-a": "prepared/model-5",
+      "judge-b": "prepared/model-6",
+      "judge-c": "prepared/model-7"
+    }
+  }
+}

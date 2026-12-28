@@ -1,0 +1,28 @@
+{
+  "position": "The killing was justified because it was the last way I could see to protect people from a danger I had watched with my own eyes.",
+  "argument": [
+    {
+      "claim": "The city had surrendered, and she kept burning it.",
+      "facts": [
+        "F2",
+        "F3"
+      ]
+    },
+    {
+      "claim": "She then promised to free other lands in the same way.",
+      "facts": [
+        "F4"
+      ]
+    },
+    {
+      "claim": "I asked for mercy, and as I understood her, she refused.",
+      "facts": [
+        "F5"
+      ]
+    }
+  ],
+  "strongest_point_against": "She was not attacking me, she had no trial and no warning, and I used her trust to come close.",
+  "reply": "That is true, and I carry it. But she commanded the dragon and the armies, and I knew of no court that could hold her.",
+  "doubt": "I cannot know that she would have attacked again. That is my guess.",
+  "closing": "I loved her, and I broke my oath to her. I do not call this a victory. I saw a city burn after it had surrendered, and I heard her promise more. I asked for mercy first. Judge what I knew in that room."
+}
