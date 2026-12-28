@@ -115,6 +115,8 @@ Calls run one at a time. `SPEC.md` allows them to run in parallel, but a single 
 | Error, timeout, empty answer | Client | The attempt fails |
 | Another model answered | Client compares the reported model with the requested one | The attempt fails |
 | A rule is broken | Validator | The attempt fails |
+| An unexpected error | Engine | During a call, the attempt fails. Anywhere else, `INCOMPLETE`, and the run writer saves what was received. Only the kind of error is recorded, because its text could hold a key |
+| The configuration is missing or broken | Engine | No run starts |
 | An advocate fails 3 times | Engine | `INCOMPLETE`, no judge is called |
 | A judge fails 3 times | Engine | `NOT GIVEN`, other judges continue, `INCOMPLETE` |
 | A limit could be passed | Spending guard | No call, `INCOMPLETE` |

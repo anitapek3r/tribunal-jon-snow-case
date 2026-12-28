@@ -71,7 +71,7 @@ def load_case(root: Path) -> Case:
 def _read(path: Path) -> str:
     try:
         text = path.read_text(encoding="utf-8").strip()
-    except OSError as error:
+    except (OSError, UnicodeDecodeError) as error:
         raise CaseError(f"{path.name} cannot be read.") from error
     if not text:
         raise CaseError(f"{path.name} is empty.")

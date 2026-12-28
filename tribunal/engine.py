@@ -85,7 +85,15 @@ def run_trial(
         _hold_trial(case, record, client, guard)
     except SpendingRefused as refusal:
         record.reason = str(refusal)
+    except Exception as error:
+        # The record keeps all that was received and paid for, so both files can be written.
+        record.reason = unexpected(error)
     return record
+
+
+def unexpected(error: Exception) -> str:
+    """Names only the kind of error, because its text could hold a key."""
+    return f"The program met an unexpected error ({type(error).__name__})."
 
 
 def _hold_trial(case: Case, record: RunRecord, client: ModelClient, guard: SpendingGuard) -> None:
@@ -130,9 +138,7 @@ def _ask(
         except CallFailed as failure:
             problem = str(failure)
         except Exception as error:
-            # Any error is a failed attempt, so the run still leaves its files. Only the kind of
-            # error is recorded, because its text could hold a key.
-            problem = f"The call failed with an unexpected error ({type(error).__name__})."
+            problem = unexpected(error)
         seconds = round(time.monotonic() - started, 1)
         actual = reply.cost if reply else None
         record.attempts.append(

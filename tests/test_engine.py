@@ -74,6 +74,21 @@ def test_an_unexpected_error_is_recorded_without_its_text_and_costs_the_highest(
     assert "secret" not in str(first.reason)
 
 
+def test_s7_an_error_outside_a_call_ends_the_run_and_keeps_what_was_received(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    def broken(*_: object) -> None:
+        raise RuntimeError("Authorization: Bearer secret")
+
+    monkeypatch.setattr("tribunal.engine.judge_input", broken)
+    record = run(ScriptedClient())
+    assert record.status == "INCOMPLETE"
+    assert list(record.arguments) == ADVOCATES
+    assert len(record.attempts) == 4 and record.total_cost > 0
+    assert "RuntimeError" in str(record.reason)
+    assert "secret" not in str(record.reason)
+
+
 def test_s11_the_modes_use_1_model_and_7_models() -> None:
     single, multi = ScriptedClient(), ScriptedClient()
     run(single, mode="single-model")

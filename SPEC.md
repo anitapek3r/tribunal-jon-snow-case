@@ -91,7 +91,9 @@ Every run writes both files, including a run that fails. The layout follows the 
 | An advocate still fails | Stop the run as `INCOMPLETE`. Judges are not called, because each must hear all 4 arguments |
 | A judge still fails | Mark that ruling `NOT GIVEN`. The other judges are still called, and the run is `INCOMPLETE` |
 | The next call could pass the run's limit or the project's cap | Do not make the call. Stop as `INCOMPLETE` with the reason |
-| The charge sheet lacks its question or a fact | Stop before the first call |
+| The charge sheet lacks its question or a fact, or a file of the case cannot be read | Stop before the first call |
+| The program meets an unexpected error | During a call, the attempt fails. Anywhere else, the run ends as `INCOMPLETE`. Both files hold everything received so far, and name only the kind of error |
+| The configuration of models and limits is missing or broken | No run starts, and the reason is shown |
 | The server stops in the middle of a run | At the next start, mark the run `INCOMPLETE` with the reason, and write both files from what was saved. The run is not resumed |
 
 There is no fallback model: a replacement would change the assignment that the experiments compare. The system never invents a missing field and never infers a verdict from the reasoning.
