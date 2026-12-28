@@ -55,7 +55,7 @@ These are the only planned dependencies. Any other needs an engineer's approval.
 | Run writer | Writes `protocol.md` and `budget.json` | Combine or count verdicts | S8, S9, S10, S16 |
 | Run store | Saves runs and attempts, and allows only one active real run | Delete a real run | S9, S12, S15 |
 | Run uploader | Sends the 2 files of a finished real run to GitHub | Touch any other file or branch, or change a run's status | S21 |
-| Web pages | Show saved runs by mode, start a run, show progress | Call a model | S10, S14, S15 |
+| Web pages | Show saved runs by mode, check the access code, start a run, show progress | Call a model | S10, S14, S15, S22 |
 
 ### Folders
 
@@ -146,7 +146,7 @@ The engineers' computers use offline mode only and hold no OpenRouter key. OpenR
 | An argument carries instructions | Sent between clear markers as claims to weigh. Agents have no tools, and every response is validated | S13 |
 | Model text changes the page | Escaped in the protocol, and raw HTML is refused when it is shown | Section 7 of `SPEC.md` |
 | Model text imitates part of the protocol | Markdown symbols in model text are escaped, so it cannot add a heading or a verdict row | S10 |
-| A stranger spends our money | A real run needs the access code. Repeated wrong codes are blocked for a while. Without a code or key in the settings, real runs are off. At worst, a leaked code costs what is left of the 5 US dollars | Section 6 of `SPEC.md` |
+| A stranger spends our money | A real run needs the access code. Repeated wrong codes are blocked for a while. Without a code or key in the settings, real runs are off. At worst, a leaked code costs what is left of the 5 US dollars | S22 |
 | A crafted address opens other files | Only run IDs of the expected form are accepted | S15 |
 
 ## 8. Tests and gates
