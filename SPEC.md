@@ -51,7 +51,7 @@ Calls within step 2, and within step 3, may run in parallel. Judges always recei
 ### Input
 
 - The charge sheet of TRB-JS-001, with the facts, open questions and evidence rules exactly as in the case pack.
-- 7 prompts, each with a version. Prompts state the evidence rules: agreed facts only, guesses labeled as guesses, and Jon judged by what he could know at the time.
+- 7 prompts, each with a version. Prompts state the evidence rules: agreed facts and the HBO series only, guesses labeled as guesses, and Jon judged by what he could know at the time.
 
 ### Advocate response
 
@@ -210,7 +210,6 @@ The reviewing agent never edits an answer, changes a verdict or says which verdi
 | 2026-12-28 | Which barriers protect the budget? | A prepaid balance of 5 US dollars and the check in the program. No separate limit on the key |
 | 2026-12-28 | How is an unknown cost shown? | As the highest possible cost, marked as an estimate |
 | 2026-12-28 | Does the protocol show what each agent received? | Yes, so that a reader can check that judges were isolated |
-| 2026-12-28 | Do our instructions name the HBO series as a source of facts? | No, only the agreed facts. This is stricter than the case pack, which allows both. The charge sheet keeps the course's wording |
 
 ## 12. Open questions
 
