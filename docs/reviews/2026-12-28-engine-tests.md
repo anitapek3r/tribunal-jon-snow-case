@@ -1,6 +1,6 @@
 # Check of the engine's tests
 
-Done by Claude Code on 2026-12-28. The engineers have not reviewed the engine yet.
+Done by Claude Code on 2026-12-28. The engineers approved turn 1 on the same day.
 
 The tests were written from `SPEC.md` and committed before the code. To learn whether they notice a fault, the code was broken on purpose in 14 ways, each in its own copy of the project. A fault counts as caught when at least 1 test failed.
 

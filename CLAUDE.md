@@ -32,7 +32,8 @@ Judges apply principles drawn from these thinkers. They do not pretend to be the
 - Output examples in `docs/design/`: approved 2026-12-28.
 - `ARCHITECTURE.md`: version 1, approved 2026-12-28.
 - `case/charge-sheet.md`, the 7 prompts (version 1.0) and the 2 output formats (version 1.1) in `prompts/`: approved 2026-12-28.
-- Turn 1 of `ROADMAP.md`: the engine and offline mode are written in `tribunal/`, waiting for the engineers' review. No OpenRouter client and no real run yet.
+- Turn 1 of `ROADMAP.md`: the engine and offline mode are written in `tribunal/` and approved 2026-12-28. No OpenRouter client and no real run yet.
+- Next: turn 2. The first real run is made there, from the website, so no engineer's computer holds a key.
 - Commands, from the project folder with `.venv` active:
   - Install: `python -m pip install -e . --group dev`
   - Test: `python -m pytest`

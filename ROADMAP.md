@@ -25,8 +25,8 @@ Each turn: revise the spec, commit, build on a branch, run the gates, review, me
 
 | Step | What | Done when |
 |---|---|---|
-| 9 | Turn 1: the engine, 1 model for all roles, and offline mode | Tests written from the spec pass, a real run produces the protocol and the budget, and that run has been reviewed |
-| 10 | Turn 2: malformed replies, automatic gates and the screens | Bad replies fed in on purpose are caught, a failing check blocks the merge, and an offline run works on the shared website |
+| 9 | Turn 1: the engine and offline mode | Tests written from the spec pass, an offline run produces the protocol and the budget, and the engineers have reviewed them |
+| 10 | Turn 2: malformed replies, automatic gates, the screens and the first real run, with 1 model for all roles | Bad replies fed in on purpose are caught, a failing check blocks the merge, an offline run works on the shared website, and the first real run, started from that website, has been reviewed |
 | 11 | Turn 3: 7 models, cost and quality comparison, security review | 3 complete runs of each mode are compared from their own files, and an instruction injected into an argument does not change the verdict format |
 | 12 | Merge-readiness review and early submission | @reviewer has checked the repository |
 | 13 | Fix failed checks and submit | Final link submitted |
