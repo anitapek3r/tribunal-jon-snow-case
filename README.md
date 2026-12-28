@@ -8,7 +8,7 @@ The 3 verdicts are never combined. There is no majority, score or final decision
 
 ## Status
 
-**Planning.** The specification is approved. There is no code yet, so there is nothing to install or run. The next step is the architecture. Setup and run instructions will be added here with the first working version.
+**Planning.** The specification and the architecture are approved, and the charge sheet and prompts are written. There is no code yet, so there is nothing to install or run. The next step is the first version of the engine. Setup and run instructions will be added here with the first working version.
 
 ## The panel
 
@@ -36,7 +36,9 @@ The [example protocol](docs/design/protocol-example.md), [example of an incomple
 |---|---|
 | [INTENT.md](INTENT.md) | Why we build it, for whom, and what done means |
 | [SPEC.md](SPEC.md) | What to build and how it is checked |
+| [ARCHITECTURE.md](ARCHITECTURE.md) | How it is built |
 | [ROADMAP.md](ROADMAP.md) | In what order |
+| [case/](case/) and [prompts/](prompts/) | What the agents read |
 | [CLAUDE.md](CLAUDE.md) | The working rules for the AI agent |
 | [Case asset pack](<Tribunal_Jon_Snow_Case_Asset_Pack (2).pdf>) | The charge sheet and the 7 profiles, supplied by the course |
 
