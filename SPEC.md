@@ -1,6 +1,6 @@
 # Tribunal specification
 
-Status: version 1, approved by Shir on 2026-12-27.
+Status: version 2, approved by Shir on 2026-12-28.
 Case: TRB-JS-001. Source document: the Jon Snow case asset pack (PDF in this repository).
 
 ## 1. Goal and reason
@@ -110,9 +110,18 @@ An answer is accepted only if it has all of these:
 - A test inspects what each agent was sent, to prove criteria 2 to 4.
 - A test shows that a call that could pass the cap is never made.
 - At least once, the code is broken on purpose to confirm that a test turns red.
-- Shir reads the answers of the first real run before any other run. The program cannot
-  judge whether a cited fact truly supports a point, whether a guess is labeled as a
-  guess, or whether an advocate conceded what its profile says it must admit.
+- The first real run is reviewed before any other run. The program cannot judge whether a
+  cited fact truly supports a point, whether a guess is labeled as a guess, or whether an
+  advocate conceded what its profile says it must admit.
+  1. A reviewing agent, outside the trial, lists suspected problems. Each entry quotes
+     the answer and the relevant fact or profile line.
+  2. Shir and her project partner read all 7 answers and the list, and decide which
+     problems are real. The agent's list is a claim to check, not a decision.
+  3. The list and their decisions are stored in the repository.
+- The reviewing agent never edits an answer, changes a verdict or says which verdict is
+  right.
+- If the review leads to a prompt change, the reviewed run is kept and reported but does
+  not count toward either experiment, because all counted runs use the same prompts.
 
 ## 5. Known pitfalls
 
@@ -124,7 +133,7 @@ An answer is accepted only if it has all of these:
 - **A judge fails twice.** Still call the other judges, then mark the run `INCOMPLETE`.
 - **The charge sheet lacks its question or its facts.** Stop before the first call.
 - **Runs chosen for their results.** Keep and report every run. Repeat a run only because
-  it was incomplete, never because of its verdicts.
+  it was incomplete or the prompts changed after a review, never because of its verdicts.
 - **A model is silently replaced.** Record the model that OpenRouter reports. If it is not
   the one requested, treat the answer as failed.
 - **An argument contains instructions.** Judges are told that the arguments are claims to
@@ -161,6 +170,7 @@ An answer is accepted only if it has all of these:
 | 2026-12-27 | How many runs per experiment? | 3 |
 | 2026-12-27 | What is the spending cap? | 10 US dollars in total |
 | 2026-12-27 | What language is the output? | English |
+| 2026-12-28 | Who reviews the first real run? | An agent lists suspicions; Shir and her partner decide |
 
 ## Open questions
 
