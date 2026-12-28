@@ -30,7 +30,7 @@ Judges apply principles drawn from these thinkers. They do not pretend to be the
 
 - Specification: version 4, merged from both partners' drafts, approved 2026-12-28.
 - Output examples in `docs/design/`: approved 2026-12-28.
-- `ARCHITECTURE.md`: draft 1, awaiting approval. Its technology choices are not final until then.
+- `ARCHITECTURE.md`: draft 2, awaiting approval. Its technology choices are not final until then.
 - Next: the charge sheet and the 7 prompts, then `README.md`. No code or tests yet.
 - Commands: none yet. Add the exact test, lint and run commands here once they exist.
 - Not decided: the 7 models and the cost limit of a run. Do not assume them.

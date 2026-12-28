@@ -1,6 +1,6 @@
 # Architecture
 
-Status: draft 1, 2026-12-28. Awaiting approval.
+Status: draft 2, 2026-12-28. Awaiting approval.
 
 It says how the system is built. What it must do is in [`SPEC.md`](SPEC.md); codes such as S4 refer to the criteria there. If the two disagree, `SPEC.md` wins.
 
@@ -130,9 +130,7 @@ Calls run one at a time. `SPEC.md` allows them to run in parallel, but a single 
 
 ## 9. Where it runs
 
-The application runs on an engineer's computer, and real runs are made only there. The saved runs are in the public repository, so anyone can read them without the application.
-
-Publishing the site is optional. A public copy would have no key, so it could show saved runs and offline runs but not spend money.
+The application runs only on the engineers' own computers and accepts connections only from the computer it runs on. All real runs are made from one of them. The saved runs are in the public repository, so anyone can read them without the application. The site itself is not published on the internet.
 
 ## 10. What OpenRouter provides
 
@@ -153,4 +151,3 @@ A different provider may serve the same model. That is allowed.
 ## 11. Open questions
 
 - The 7 models, their prices, the cost limit of a run, the maximum output and the time limit of a call. Decide together before the first real run. Only models that support structured responses can be chosen.
-- Should a public copy of the site be published? Decide after turn 2.

@@ -202,6 +202,7 @@ The reviewing agent never edits an answer, changes a verdict or says which verdi
 | 2026-12-28 | How often is a failed response retried? | Up to 2 times |
 | 2026-12-28 | Must every judge's reason cite an agreed fact? | Yes, at least 1 of F1 to F8. Decided by both partners |
 | 2026-12-28 | Who approves paid runs and publishing? | Either engineer; one approval is enough |
+| 2026-12-28 | Where does the website run? | Only on the engineers' own computers; paid runs from one computer |
 
 ## 12. Open questions
 
