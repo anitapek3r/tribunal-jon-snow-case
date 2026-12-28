@@ -12,7 +12,7 @@
 | Run ID | `example-single-2` |
 | Mode | Single-model |
 | Run | 2 of 3 |
-| Started | 2027-01-03 18:20 (Israel time) |
+| Started | 2027-01-03 16:20 UTC |
 | Budget file | `budget-example.json` |
 
 ## The three verdicts

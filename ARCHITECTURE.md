@@ -64,7 +64,8 @@ case/          charge sheet
 prompts/       7 agent prompts and 2 output formats, each prompt with a version
 config/        model assignments, prices and limits
 tribunal/      the components above
-tests/         tests and prepared responses
+prepared/      prepared responses for offline runs
+tests/         tests
 runs/          one folder per real run, committed as evidence
 docs/design/   approved examples of the output
 ```

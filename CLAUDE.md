@@ -32,8 +32,13 @@ Judges apply principles drawn from these thinkers. They do not pretend to be the
 - Output examples in `docs/design/`: approved 2026-12-28.
 - `ARCHITECTURE.md`: version 1, approved 2026-12-28.
 - `case/charge-sheet.md`, the 7 prompts (version 1.0) and the 2 output formats (version 1.1) in `prompts/`: approved 2026-12-28.
-- Next: turn 1 of `ROADMAP.md`, starting with tests. No code or tests yet.
-- Commands: none yet. Add the exact test, lint and run commands here once they exist.
+- Turn 1 of `ROADMAP.md`: the engine and offline mode are written in `tribunal/`, waiting for the engineers' review. No OpenRouter client and no real run yet.
+- Commands, from the project folder with `.venv` active:
+  - Install: `python -m pip install -e . --group dev`
+  - Test: `python -m pytest`
+  - Lint and format: `ruff check .` and `ruff format --check .`
+  - Types: `mypy`
+  - Offline run: `python -m tribunal --mode single-model` or `--mode multi-model`
 - Not decided: the 7 models and the cost limit of a run. Do not assume them.
 
 Update this section in the same commit that changes the state.

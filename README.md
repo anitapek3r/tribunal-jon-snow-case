@@ -8,7 +8,29 @@ The 3 verdicts are never combined. There is no majority, score or final decision
 
 ## Status
 
-**Planning.** The specification and the architecture are approved, and the charge sheet and prompts are written. There is no code yet, so there is nothing to install or run. The next step is the first version of the engine. Setup and run instructions will be added here with the first working version.
+**The engine works offline.** It performs a full run with prepared answers and writes both files. No real model has been called yet, and there is no website yet.
+
+## Run it offline
+
+Offline runs are free and need no key. Their answers were prepared in advance and not produced by a model. You need Python 3.13 or later and pip 25.1 or later.
+
+```
+python -m venv .venv
+.venv\Scripts\activate
+python -m pip install -e . --group dev
+python -m tribunal --mode multi-model
+```
+
+On macOS or Linux, the second line is `source .venv/bin/activate`. The other mode is `single-model`. Each run saves `protocol.md` and `budget.json` in its own folder under `offline-runs/`, which Git ignores.
+
+To check the code:
+
+```
+python -m pytest
+ruff check .
+ruff format --check .
+mypy
+```
 
 ## The panel
 
@@ -20,13 +42,13 @@ The 3 verdicts are never combined. There is no majority, score or final decision
 
 The judges apply principles drawn from these thinkers. They do not claim to give the verdicts the thinkers would have given.
 
-## How a run will work
+## How a run works
 
 1. Each advocate receives the same charge sheet and argues separately.
 2. Each judge receives the charge sheet and all 4 arguments, and rules without seeing another judge's ruling.
 3. The run writes 2 files: a **protocol** with the arguments and the verdicts side by side, and a **budget** with the tokens and cost.
 
-A run uses either 1 model for all 7 roles or 7 different models, reached through OpenRouter. An invalid answer is retried and recorded, never repaired or guessed.
+A run uses either 1 model for all 7 roles or 7 different models, to be reached through OpenRouter. An invalid answer is retried and recorded, never repaired or guessed.
 
 The [example protocol](docs/design/protocol-example.md), [example of an incomplete run](docs/design/protocol-incomplete-example.md) and [example budget](docs/design/budget-example.json) show the planned layout. Their content is invented; no model was called.
 
