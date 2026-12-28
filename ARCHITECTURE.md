@@ -130,7 +130,7 @@ How the guard counts:
 
 - **Highest possible cost of a call:** a safe over-estimate of the input tokens, plus the maximum output tokens, at the prices in the configuration.
 - **Money already spent:** the sum of all real attempts in the database. There is one site and one database, so nothing is missed.
-- **Unknown cost:** a call with no reported cost, such as a timeout, stays counted at its highest possible cost.
+- **Unknown cost:** a call with no reported cost, such as a timeout, stays counted at its highest possible cost. The budget marks it with `"cost_is_estimate": true`.
 - **Price changes:** each request states the highest price we accept, so a more expensive provider is refused.
 - **Parallel runs:** the database allows only one active real run.
 

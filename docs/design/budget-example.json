@@ -13,6 +13,7 @@
       "input_tokens": 2400,
       "output_tokens": 1100,
       "cost_usd": 0.0158,
+      "cost_is_estimate": false,
       "duration_seconds": 21,
       "outcome": "accepted"
     },
@@ -23,6 +24,7 @@
       "input_tokens": 2450,
       "output_tokens": 1200,
       "cost_usd": 0.0169,
+      "cost_is_estimate": false,
       "duration_seconds": 24,
       "outcome": "accepted"
     },
@@ -33,6 +35,7 @@
       "input_tokens": 2430,
       "output_tokens": 1150,
       "cost_usd": 0.01636,
+      "cost_is_estimate": false,
       "duration_seconds": 22,
       "outcome": "accepted"
     },
@@ -43,6 +46,7 @@
       "input_tokens": 2410,
       "output_tokens": 1000,
       "cost_usd": 0.01482,
+      "cost_is_estimate": false,
       "duration_seconds": 19,
       "outcome": "accepted"
     },
@@ -53,6 +57,7 @@
       "input_tokens": 6100,
       "output_tokens": 1300,
       "cost_usd": 0.0252,
+      "cost_is_estimate": false,
       "duration_seconds": 31,
       "outcome": "accepted"
     },
@@ -63,6 +68,7 @@
       "input_tokens": 6150,
       "output_tokens": 1350,
       "cost_usd": 0.0258,
+      "cost_is_estimate": false,
       "duration_seconds": 33,
       "outcome": "accepted"
     },
@@ -73,6 +79,7 @@
       "input_tokens": 6120,
       "output_tokens": 900,
       "cost_usd": 0.02124,
+      "cost_is_estimate": false,
       "duration_seconds": 20,
       "outcome": "rejected"
     },
@@ -83,6 +90,7 @@
       "input_tokens": 6200,
       "output_tokens": 1250,
       "cost_usd": 0.0249,
+      "cost_is_estimate": false,
       "duration_seconds": 30,
       "outcome": "accepted"
     }

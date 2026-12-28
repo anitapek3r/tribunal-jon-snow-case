@@ -80,7 +80,7 @@ Responses are exchanged as structured data with named fields, not as prose to be
 Every run writes both files, including a run that fails. The layout follows the examples in [`docs/design/`](docs/design/). **[assumption: formats]**
 
 - **`protocol.md`**: run ID, time, mode, run number, status, the model and prompt version of each agent, a list of what each agent received, the 3 rulings side by side, the 4 arguments, the cited facts, and every retry and failure.
-- **`budget.json`**: for each attempt the agent, model, input tokens, output tokens, cost, duration and outcome; then totals for each agent and for the run, and the project's spending against its cap. Failed attempts are included, because they also cost money.
+- **`budget.json`**: for each attempt the agent, model, input tokens, output tokens, cost, duration and outcome; then totals for each agent and for the run, and the project's spending against its cap. Failed attempts are included, because they also cost money. When the cost of an attempt is unknown, such as after a timeout, its highest possible cost is recorded and marked as an estimate.
 
 ## 5. Failures
 
@@ -143,7 +143,7 @@ The technology and structure are decided in `ARCHITECTURE.md`.
 | S6 | A judge response with reasoning but no verdict is never stored as a verdict | Auto |
 | S7 | Each failure in section 5 leads to the stated result | Auto |
 | S8 | Every run, complete or not, writes both files | Auto |
-| S9 | The budget's totals equal the sum of its attempts, including failed ones | Auto |
+| S9 | The budget's totals equal the sum of its attempts, including failed ones, and every estimated cost is marked | Auto |
 | S10 | No screen or file contains a combined verdict, a count of verdicts or a recommendation | Auto for fields, human for wording |
 | S11 | Single-model mode uses 1 model; multi-model mode uses 7 different ones | Auto |
 | S12 | No call is made that could pass the run's limit or the 5 dollar project cap | Auto |
@@ -208,6 +208,7 @@ The reviewing agent never edits an answer, changes a verdict or says which verdi
 | 2026-12-28 | How do real runs reach GitHub? | Automatically after each real run |
 | 2026-12-28 | Should the website be shared? | Yes, one public site that also makes the paid runs. This replaces the decision to run only on the engineers' own computers |
 | 2026-12-28 | Which barriers protect the budget? | A prepaid balance of 5 US dollars and the check in the program. No separate limit on the key |
+| 2026-12-28 | How is an unknown cost shown? | As the highest possible cost, marked as an estimate |
 | 2026-12-28 | Does the protocol show what each agent received? | Yes, so that a reader can check that judges were isolated |
 
 ## 12. Open questions
