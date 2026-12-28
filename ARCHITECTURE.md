@@ -38,7 +38,7 @@ flowchart LR
 | Supabase | Storing runs and spending | The free Render server loses its files on restart. Recommended by the course, and reached with HTTPX, so no extra library | Render's own free database: expires after 30 days |
 | Render | Running the site | Runs a Python server and deploys from GitHub | Netlify: meant for static sites and JavaScript functions |
 | pytest, Ruff, mypy | Tests, lint, types | The course's automatic checks | |
-| GitHub Actions | Checks on every pull request | Needed to block a merge when a check fails | |
+| GitHub Actions | Checks on every pushed branch | Needed to block a merge when a check fails | |
 
 These are the only planned dependencies. Any other needs an engineer's approval.
 
@@ -93,7 +93,7 @@ Calls run one at a time. `SPEC.md` allows them to run in parallel, but a single 
 
 - The database holds every run and every attempt, so a run survives a restart of the server. The site reads all saved runs from it.
 - After a real run, complete or not, the run uploader sends the same 2 files to the branch `experiments` on GitHub, as 1 commit that names the run, its mode and its status. The course grades only the repository, so the evidence must be there and not only on the site.
-- `main` stays protected. The results reach it through a reviewed pull request.
+- `main` stays protected. The engineers review the results together, and `experiments` is merged once its checks pass.
 - If the upload fails, the run stays in the database, the site says so, and the next real run waits until the upload succeeds.
 - Offline runs are never uploaded.
 - The protocol names the version of the code that made the run.
@@ -152,8 +152,9 @@ The engineers' computers use offline mode only and hold no OpenRouter key. OpenR
 
 - Every "Auto" criterion in `SPEC.md` has at least 1 test that names it.
 - Tests use the offline client. A test fails if anything tries to reach the network.
-- GitHub Actions runs tests, lint, types and a search for secrets on every pull request. No key is stored there.
-- `main` is protected: a failing check blocks the merge.
+- GitHub Actions runs tests, lint, types and a search for secrets on every pushed branch. No key is stored there.
+- There are no pull requests. The order is: push the branch, wait for its checks, then merge it into `main`.
+- `main` is protected: a GitHub rule accepts only commits whose checks have passed, so a failing check blocks the merge.
 
 ## 9. Where it runs
 
