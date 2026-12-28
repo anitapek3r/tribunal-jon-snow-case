@@ -31,7 +31,7 @@ Judges apply principles drawn from these thinkers. They do not pretend to be the
 - Specification: version 4, merged from both partners' drafts, approved 2026-12-28.
 - Output examples in `docs/design/`: approved 2026-12-28.
 - `ARCHITECTURE.md`: version 1, approved 2026-12-28.
-- `case/charge-sheet.md`, the 7 prompts (version 1.0) and the 2 output formats (version 1.1) in `prompts/`: awaiting approval.
+- `case/charge-sheet.md`, the 7 prompts (version 1.0) and the 2 output formats (version 1.2) in `prompts/`: awaiting approval.
 - Next: turn 1 of `ROADMAP.md`, starting with tests. No code or tests yet.
 - Commands: none yet. Add the exact test, lint and run commands here once they exist.
 - Not decided: the 7 models and the cost limit of a run. Do not assume them.
