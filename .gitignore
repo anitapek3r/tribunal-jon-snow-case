@@ -27,3 +27,11 @@ build/
 
 # Word copy of the case pack; the PDF is the tracked source
 *.docx
+
+# Offline runs are not evidence
+offline-runs/
+
+# Tool caches
+.ruff_cache/
+.mypy_cache/
+*.egg-info/

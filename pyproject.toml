@@ -1,0 +1,26 @@
+[project]
+name = "tribunal"
+version = "0.1.0"
+description = "One hard decision, 7 AI agents, 3 separate verdicts"
+requires-python = ">=3.13"
+dependencies = ["pydantic>=2.14,<3"]
+
+[dependency-groups]
+dev = ["pytest>=9.2,<10", "ruff>=0.17.8,<0.18", "mypy>=2.5,<3"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S", "SIM"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101"]
+
+[tool.mypy]
+strict = true
+files = ["tribunal", "tests"]
